@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4WKtyvs8VaeafvRlIB3R14JcA3IO9xP2ANrbO/NG7Xo=' 'wasm-unsafe-eval' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://firebasestorage.googleapis.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.europe-west1.firebasedatabase.app wss://*.europe-west1.firebasedatabase.app https://petersplayground.eu; frame-src https://mastermind-test-22a3e.firebaseapp.com; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sk1/EJYCH4XVDjNXTl0A8Olb2OKZUv6ZyFbnIiwNYLM=' 'wasm-unsafe-eval' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://firebasestorage.googleapis.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.europe-west1.firebasedatabase.app wss://*.europe-west1.firebasedatabase.app https://petersplayground.eu; frame-src https://mastermind-test-22a3e.firebaseapp.com; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <!-- Referrer: the ORIGIN only, never the path or the query (security
        review 2026-10-09, child-4). The parent's PIN-setup link carries its
        single-use token in the query, and the browser's default names the
@@ -58,6 +58,11 @@
     // address becomes the bare /parent-setup before the router ever reads
     // it, and a page the back/forward cache keeps forgets them at once. A
     // direct /parent-setup?… load (the dev server, no 404 bounce) too.
+    // FIREBASE'S ACCOUNT LINKS the same way (2026-12-02): the action URL of the
+    // email confirmation and the password reset is the site's root, and
+    // Firebase appends ?mode=…&oobCode=… — a reset code SETS the password, so
+    // it goes into page memory (window.__mmAuthAction) and the address becomes
+    // the bare /auth-action, which AuthAction.vue reads. /auth-action?… too.
     (function () {
       var here = window.location;
       var p = new URLSearchParams(here.search).get('p');
@@ -73,11 +78,24 @@
         window.addEventListener('pageshow', forget);
         target = '/parent-setup';
       }
+      var action = !setup && /^\/(auth-action\/?)?\?/i.test(target)
+        && new URLSearchParams(target.slice(target.indexOf('?'))).has('oobCode');
+      if (action) {
+        var aq = new URLSearchParams(target.slice(target.indexOf('?')));
+        var code = window.__mmAuthAction = { mode: aq.get('mode') || '', oobCode: aq.get('oobCode') || '' };
+        var forgetCode = function (event) {
+          if (event.persisted) code.mode = code.oobCode = '';
+        };
+        window.addEventListener('pagehide', forgetCode);
+        window.addEventListener('pageshow', forgetCode);
+        target = '/auth-action';
+      }
       if (p || setup) history.replaceState(null, '', target + here.hash);
+      else if (action) history.replaceState(null, '', target + here.hash);
     })();
   </script>
-  <script type="module" crossorigin src="/assets/index-tfEtd2sX.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CiTQ-oJE.css">
+  <script type="module" crossorigin src="/assets/index-CfPz6oJq.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-JkMwSPa1.css">
 </head>
 <body>
   <div id="app"></div>
