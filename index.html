@@ -21,15 +21,19 @@
        engines show for a shared link. Crawlers run no script, so these are static, and the
        picture is a full address (public/og-image.jpg, made by scripts/og-image.mjs). public/404.html
        carries the same lines (a host may answer a deep link with it). THE SITE'S ADDRESS IS IN THEM:
-       GAME_ORIGIN of src/constants/siteAddress.js, www.petersplayground.eu since the move
-       (tests/siteMove.test.js; tests/linkPreview.test.js holds the two files equal). -->
+       GAME_ORIGIN of src/constants/siteAddress.js — achillin.github.io while the front door is
+       closed, www.petersplayground.eu once it is open (tests/siteMove.test.js;
+       tests/linkPreview.test.js holds the two files equal). The robots line asks search engines
+       not to list the game's pages while the door is closed (FRONT_DOOR_HIDDEN) — it goes when
+       the door opens. -->
+  <meta name="robots" content="noindex">
   <meta name="description" content="Play the classic code-breaking game with friends — face to face, on video. Online, free, no ads.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mastermind">
   <meta property="og:title" content="Mastermind — crack the code with friends, free, on video">
   <meta property="og:description" content="Play the classic code-breaking game with friends — face to face, on video. Online, free, no ads.">
-  <meta property="og:url" content="https://www.petersplayground.eu/">
-  <meta property="og:image" content="https://www.petersplayground.eu/og-image.jpg">
+  <meta property="og:url" content="https://achillin.github.io/">
+  <meta property="og:image" content="https://achillin.github.io/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -94,7 +98,7 @@
       else if (action) history.replaceState(null, '', target + here.hash);
     })();
   </script>
-  <script type="module" crossorigin src="/assets/index-BXZBp7Av.js"></script>
+  <script type="module" crossorigin src="/assets/index-eDy-gM6C.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-CWHDzPCj.css">
 </head>
 <body>
