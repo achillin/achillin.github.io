@@ -1,50 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+/jqMo67jzzzOsnA1I865Z0cMDmGanLZ312DIx774JI='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <!-- THE OLD ADDRESS, AFTER THE MOVE (BACKLOG, "The move to petersplayground.eu").
-       achillin.github.io answers EVERY address with this page — index.html and
-       404.html are this file (scripts/deploy.mjs --pages-redirect) — and it
-       sends the visitor on to the same path, query and hash at
-       www.petersplayground.eu: an old mail's `/?p=…` link (a PIN-setup link, an
-       invitation, a stop link), a deep link, a bookmark. The ?p= bounce of the
-       game's own index.html takes it from there, as it did here.
-       location.replace: the old address leaves the tab's history (a PIN-setup
-       link's token must not wait behind Back). No referrer: the token in the
-       query is nobody's business, not even our own host's logs. The CSP names
-       this page's one script by its hash (tests/siteMove.test.js computes it,
-       the deploy refuses a page whose hash does not match). -->
-  <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="canonical" href="https://www.petersplayground.eu/">
-  <title>Mastermind has moved to www.petersplayground.eu</title>
-  <meta name="description" content="Play the classic code-breaking game with friends — face to face, on video. Online, free, no ads.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Mastermind">
-  <meta property="og:title" content="Mastermind — crack the code with friends, free, on video">
-  <meta property="og:description" content="Play the classic code-breaking game with friends — face to face, on video. Online, free, no ads.">
-  <meta property="og:url" content="https://www.petersplayground.eu/">
-  <meta property="og:image" content="https://www.petersplayground.eu/og-image.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <script>
-    (function () {
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Mastermind</title>
+    <!-- the link preview: the same lines as index.html's (tests/linkPreview.test.js) -->
+    <meta name="description" content="Play the classic code-breaking game with friends — face to face, on video. Online, free, no ads.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mastermind">
+    <meta property="og:title" content="Mastermind — crack the code with friends, free, on video">
+    <meta property="og:description" content="Play the classic code-breaking game with friends — face to face, on video. Online, free, no ads.">
+    <meta property="og:url" content="https://www.petersplayground.eu/">
+    <meta property="og:image" content="https://www.petersplayground.eu/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Mastermind board mid-game, beside the title: Crack the code — with friends, or against them.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>
+      // GitHub Pages serves this for every unknown path (SPA deep links,
+      // reloads on /new_game, ...). Tuck the intended path into ?p= and
+      // bounce to /, where index.html restores it before the router boots.
       var l = window.location;
-      var path = l.pathname === '/index.html' ? '/' : l.pathname;
-      l.replace('https://www.petersplayground.eu' + path + l.search + l.hash);
-    })();
-  </script>
-  <noscript><meta http-equiv="refresh" content="0; url=https://www.petersplayground.eu/"></noscript>
-  <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: #0c1630; color: #e8eefc; font: 18px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; }
-    a { color: #ffc24a; }
-  </style>
-</head>
-<body>
-  <p>Mastermind has moved to<br><a href="https://www.petersplayground.eu/">www.petersplayground.eu</a></p>
-</body>
+      l.replace(
+        l.protocol + '//' + l.host + '/?p=' +
+        encodeURIComponent(l.pathname + l.search) + l.hash
+      );
+    </script>
+  </head>
+  <body></body>
 </html>
