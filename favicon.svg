@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- the game's DNA: a 2x2 of code pegs on the app's dark navy -->
+  <!-- the game's DNA: a 2x2 of code pegs on the app's dark navy; a 4-unit gap
+       between the pegs (1 px at 16 px) so they never touch on a tab -->
   <rect width="64" height="64" rx="14" fill="#0a0f1c"/>
-  <circle cx="22.5" cy="22.5" r="9.5" fill="#c62828"/>
-  <circle cx="41.5" cy="22.5" r="9.5" fill="#1565c0"/>
-  <circle cx="22.5" cy="41.5" r="9.5" fill="#fbc02d"/>
-  <circle cx="41.5" cy="41.5" r="9.5" fill="#388e3c"/>
+  <circle cx="21.5" cy="21.5" r="8.5" fill="#c62828"/>
+  <circle cx="42.5" cy="21.5" r="8.5" fill="#1565c0"/>
+  <circle cx="21.5" cy="42.5" r="8.5" fill="#fbc02d"/>
+  <circle cx="42.5" cy="42.5" r="8.5" fill="#388e3c"/>
 </svg>
