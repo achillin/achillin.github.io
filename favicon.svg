@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- the game's DNA: a 2x2 of code pegs on the app's dark navy; a 4-unit gap
-       between the pegs (1 px at 16 px) so they never touch on a tab -->
+  <!-- the game's DNA: three code pegs and the fourth still a secret (an empty,
+       dashed slot) on the app's dark navy. A 4-unit gap between the pegs
+       (1 px at 16 px) so they never touch; four dashes so the slot still reads
+       as dashed at 16 px. Larger sizes may add a "?" in the slot. -->
   <rect width="64" height="64" rx="14" fill="#0a0f1c"/>
   <circle cx="21.5" cy="21.5" r="8.5" fill="#c62828"/>
   <circle cx="42.5" cy="21.5" r="8.5" fill="#1565c0"/>
   <circle cx="21.5" cy="42.5" r="8.5" fill="#fbc02d"/>
-  <circle cx="42.5" cy="42.5" r="8.5" fill="#388e3c"/>
+  <circle cx="42.5" cy="42.5" r="7" fill="none" stroke="#ffd27a" stroke-width="3.6" stroke-dasharray="5.5 5.5"/>
 </svg>
